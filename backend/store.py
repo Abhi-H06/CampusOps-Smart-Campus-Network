@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import os
 import io
 import math
 import random
@@ -13,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_DB = ROOT / "data" / "smartcampus.sqlite3"
+DEFAULT_DB = Path(os.environ.get('CAMPUSOPS_DATA_DIR') or ROOT / 'data') / 'smartcampus.sqlite3'
 
 # Coordinates are purely illustrative topology positions, not physical locations.
 SEED_DEVICES = [

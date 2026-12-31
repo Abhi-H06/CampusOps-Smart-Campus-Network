@@ -1,0 +1,23 @@
+CAMPUSOPS 7.0 - SMART CAMPUS NETWORK (FINAL ACADEMIC RELEASE)
+=============================================================
+
+1. EXTRACT the ZIP fully. Open the folder containing this file in VS Code.
+2. TERMINAL: .\START_HERE_WINDOWS.bat
+3. Open the exact localhost URL printed in the terminal.
+4. FIRST RUN: create your own Admin username, display name and strong password.
+   THERE ARE NO DEFAULT CREDENTIALS.
+5. New admin-only sidebar page: Operations & recovery.
+
+FULL TEST SUITE: .\TEST_PROJECT_WINDOWS.bat
+DATABASE DIAGNOSTICS: .\DIAGNOSTICS_WINDOWS.bat
+ENCRYPTED BACKUP: .\BACKUP_WINDOWS.bat
+BACKUP RESTORE: .\RESTORE_WINDOWS.bat "backups\FILENAME.co7bak"
+
+STOP THE SERVER WITH Ctrl+C BEFORE RESTORING.
+
+PHASE 6 HISTORY: To preserve existing credentials/history, see
+BACKUP_AND_RECOVERY.md for optional import BEFORE the first Phase 7 launch.
+
+READ README.md, DEPLOYMENT.md, PHASE7_TESTING.md and FINAL_PROJECT_REPORT.md.
+NEVER PUBLISH .co7bak FILES, DATABASES, PASSWORDS OR DEVICE CREDENTIALS.
+NOT SAFE FOR PUBLIC INTERNET DEPLOYMENT: LOCAL ACADEMIC PROTOTYPE ONLY.

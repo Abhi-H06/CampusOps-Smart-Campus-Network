@@ -9,3 +9,11 @@ backend/data/
 .env
 .env.*
 *.log
+
+backups/*.co7bak
+backend/data/*.sqlite3*
+backend/data/.campusops-running.lock
+__pypackages__/
+docker-data/
+docker-backups/
+*.co7bak

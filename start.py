@@ -1,4 +1,4 @@
-"""Launch CampusOps 6.0 on the first available localhost port (8001-8010)."""
+"""Launch CampusOps 7.0 on the first available localhost port (8001-8010)."""
 from __future__ import annotations
 
 import os
@@ -42,7 +42,7 @@ if __name__ == "__main__":
     port = choose_port()
     if os.environ.get("SMARTCAMPUS_NO_BROWSER") != "1":
         threading.Thread(target=open_when_ready, args=(port,), daemon=True).start()
-    print("\n CAMPUSOPS 6.0 | SMART CAMPUS NETWORK ")
+    print("\n CAMPUSOPS 7.0 | SMART CAMPUS NETWORK ")
     print(" Real PC telemetry + trained local anomaly scoring + local accounts + approved device checks + simulator")
     print(f" Dashboard:  http://127.0.0.1:{port}")
     print(f" API docs:   http://127.0.0.1:{port}/docs")

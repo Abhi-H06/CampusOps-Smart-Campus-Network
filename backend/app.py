@@ -15,6 +15,8 @@ from .monitoring import LocalMonitor
 from .infrastructure import InfrastructureMonitor
 from .security import AuthStore, ROLES, SESSION_SECONDS
 from .ml_security import TrafficML
+from ops.runtime import RuntimeLock, data_dir
+from ops.diagnostics import get_status
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
@@ -33,19 +35,21 @@ infrastructure = InfrastructureMonitor()
 
 @asynccontextmanager
 async def app_lifespan(_application: FastAPI):
-    local_telemetry.start()
-    infrastructure.start()
-    try:
-        yield
-    finally:
-        infrastructure.stop()
-        local_telemetry.stop()
+    # An offline restore must never overwrite a database used by this process.
+    with RuntimeLock():
+        local_telemetry.start()
+        infrastructure.start()
+        try:
+            yield
+        finally:
+            infrastructure.stop()
+            local_telemetry.stop()
 
 
-app = FastAPI(title="Smart Campus Network", version="6.0.0", lifespan=app_lifespan,
+app = FastAPI(title="Smart Campus Network", version="7.0.0", lifespan=app_lifespan,
               description="Local-only, authenticated campus simulation, real PC counters, and explicitly authorized private-device checks.")
 store = CampusStore(os.environ.get("SMARTCAMPUS_DB", "") or None) if os.environ.get("SMARTCAMPUS_DB") else CampusStore()
-auth_store = AuthStore(os.environ.get('SMARTCAMPUS_AUTH_DB', '') or ROOT / 'backend' / 'data' / 'security.sqlite3')
+auth_store = AuthStore(os.environ.get('SMARTCAMPUS_AUTH_DB', '') or data_dir() / 'security.sqlite3')
 COOKIE = 'campusops_session'
 
 
@@ -53,6 +57,8 @@ def role_for(path: str, method: str) -> str:
     if path in ('/api/auth/logout','/api/auth/change-password'):
         return 'viewer'
     if path.startswith('/api/auth/users') or path.startswith('/api/auth/audit'):
+        return 'admin'
+    if path.startswith('/api/operations/') or path in ('/docs','/redoc','/openapi.json'):
         return 'admin'
     if path.startswith('/api/security/'):
         return 'analyst'
@@ -76,6 +82,12 @@ async def access_control(request: Request, call_next):
     if host not in ('127.0.0.1', 'localhost'):
         return JSONResponse({'detail': 'Only localhost is supported'}, status_code=403)
     unsafe = request.method not in ('GET','HEAD','OPTIONS')
+    if unsafe and path.startswith('/api/'):
+        try:
+            if int(request.headers.get('content-length', '0')) > 65536:
+                return JSONResponse({'detail':'Request too large (64 KiB limit)'},status_code=413)
+        except ValueError:
+            return JSONResponse({'detail':'Invalid content length'},status_code=400)
     if unsafe:
         expected = f'{request.url.scheme}://{request.headers.get("host")}'
         origin = request.headers.get('origin')
@@ -111,6 +123,24 @@ async def access_control(request: Request, call_next):
     return response
 
 
+@app.middleware('http')
+async def hardened_response_headers(request: Request, call_next):
+    # Outer middleware adds protections even to authentication failures.
+    response = await call_next(request)
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
+    response.headers['Cross-Origin-Resource-Policy'] = 'same-origin'
+    response.headers['Content-Security-Policy'] = (
+        "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; connect-src 'self'; font-src 'self'; "
+        "base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'"
+    )
+    if request.url.path.startswith('/api/') or request.url.path == '/':
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
 
 class ScenarioRequest(BaseModel):
     device_id: str
@@ -124,8 +154,14 @@ class SettingsRequest(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "mode": "simulation + real local counters + opt-in private device checks", "version": "6.0.0"}
+    return {"ok": True, "mode": "simulation + real local counters + opt-in private device checks", "version": "7.0.0"}
 
+
+
+@app.get('/api/operations/status')
+def operations_status():
+    # The authorization middleware applies ADMIN-only access to this route.
+    return get_status(deep=False)
 
 
 class AdapterSelection(BaseModel):

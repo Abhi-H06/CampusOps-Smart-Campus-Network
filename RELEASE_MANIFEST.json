@@ -1,0 +1,463 @@
+{
+  "project": "CampusOps Smart Campus Network",
+  "release": "7.0.0",
+  "created_utc": "2026-12-31T14:23:53+00:00",
+  "notes": "No runtime databases, credential data, encrypted backups, or virtual environment included.",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "6749756782b1682c1911fa49faa1d0d66e8b2dea64bf68368149317c60425dd4",
+      "size_bytes": 187
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "7ecfcfa8ff13479a6f551aee9016bd6dc536cf1f32c26967e66d51d20eac344a",
+      "size_bytes": 250
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "273cac5ea38bb868677bc7717ad5e8f41fe0e789b7e0e4fef5a10fb5386e789d",
+      "size_bytes": 4332
+    },
+    {
+      "path": "BACKUP_AND_RECOVERY.md",
+      "sha256": "396a0d68bc8d935107c8470b36ec744434a981ceaf5ca1b4a182a48ffa834834",
+      "size_bytes": 4414
+    },
+    {
+      "path": "BACKUP_WINDOWS.bat",
+      "sha256": "439be9f9ec7b99468b524514cf74251d99efbf704a0fd674aa2fa3d0c3579f6d",
+      "size_bytes": 431
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "sha256": "a55493fc87e58659be700cfff9c6beb7eb658561fc4fdde293d29ace99fe17b7",
+      "size_bytes": 4197
+    },
+    {
+      "path": "DIAGNOSTICS_WINDOWS.bat",
+      "sha256": "1d8dbaab60c35e4445cf29685d1ba38e6d37a5c19331cc24b0ea083c3c7f2def",
+      "size_bytes": 223
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "570632d7b4d306a34ae08eb65d8084ae107f2d461bdd196479fb44165d93446d",
+      "size_bytes": 841
+    },
+    {
+      "path": "FINAL_PROJECT_REPORT.md",
+      "sha256": "39eb79735152a1fa0fdf042dbed7230bdb7bbed35feb89bebcd0b788da775aa4",
+      "size_bytes": 9140
+    },
+    {
+      "path": "IMPORT_PHASE6_WINDOWS.bat",
+      "sha256": "148faa7865a4b3da11bc7b7e4004c74829d4ea67fd97e1f6efd90add401690dc",
+      "size_bytes": 528
+    },
+    {
+      "path": "OPEN_FIRST.txt",
+      "sha256": "35a39eebdc7b9a88ec13e216783e03e75d38100cb03436a79419f49698488a14",
+      "size_bytes": 1074
+    },
+    {
+      "path": "PHASE4_TESTING.md",
+      "sha256": "99aa27666ebd57e0d79aba401224cb104100dbfa0d215cd7bb6fe4817133debe",
+      "size_bytes": 2752
+    },
+    {
+      "path": "PHASE5_TESTING.md",
+      "sha256": "76bcd0cbd7c7fc8f5a41ee56c8d056782850da2b254665bef4e331a254063e21",
+      "size_bytes": 1586
+    },
+    {
+      "path": "PHASE6_TESTING.md",
+      "sha256": "5c5d8e02e61da0bf17823372e8858a5b1930b1f30ff24acf90456ca079fd1689",
+      "size_bytes": 3540
+    },
+    {
+      "path": "PHASE7_TESTING.md",
+      "sha256": "3b971bfd6db5d23bae0f5ed86ed2c2c5d54efd35d3a13ae8635f34a6698355b0",
+      "size_bytes": 3530
+    },
+    {
+      "path": "PRESENTATION_AND_VIVA.md",
+      "sha256": "c7f0ba80bd26df7fd6ff17c28974d045d60b42a4dcb82a910b0274c1fa244e48",
+      "size_bytes": 3231
+    },
+    {
+      "path": "PROJECT_OVERVIEW.md",
+      "sha256": "341229aee19dd6e1c23e86683d6fcee875e36e3d08a6d716bdbf9d6106bf22cb",
+      "size_bytes": 1442
+    },
+    {
+      "path": "README.md",
+      "sha256": "3f46b84f2652aec98d20f031db74aa041db0c2399c37345a6fa9bd38f3df99bf",
+      "size_bytes": 6558
+    },
+    {
+      "path": "RELEASE_CHECKLIST.md",
+      "sha256": "06eee1672e77760f5cb0a94c707b396223c70994b9220e5a2c4fe7476c6a1630",
+      "size_bytes": 1568
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sha256": "aa084b31bfb51744eb993e68166e7f382149211ca23a5f547cfff18eca741d8c",
+      "size_bytes": 2391
+    },
+    {
+      "path": "RESTORE_WINDOWS.bat",
+      "sha256": "861d0bd33893782e34ef18bed758e9a2b47105f8feeb99e1ff3c4f41857c6099",
+      "size_bytes": 420
+    },
+    {
+      "path": "SECURITY_AND_PRIVACY.md",
+      "sha256": "174470d5d84effab761b6a7061a28182e85d455e79d167e75882e4e24242055d",
+      "size_bytes": 3500
+    },
+    {
+      "path": "START_HERE_WINDOWS.bat",
+      "sha256": "ec316be0461bc262b75c0dd86cd2433e8420156958fa3f747bca9791f3628739",
+      "size_bytes": 1835
+    },
+    {
+      "path": "START_MAC_LINUX.sh",
+      "sha256": "af3dd6eac34778b3eb69378cd6d244ecda1f76132d5c858508c4a963830176d2",
+      "size_bytes": 186
+    },
+    {
+      "path": "TEST_PROJECT_WINDOWS.bat",
+      "sha256": "005c6fcd500ccc2d2f89c515a9d86ff27fe77588950195311ce7cdf3f2bfecac",
+      "size_bytes": 352
+    },
+    {
+      "path": "backend/__init__.py",
+      "sha256": "c6b82ccb28e6cde9be952238512bf047ffcc9dca5a38a91e90b99a86b95dba7d",
+      "size_bytes": 41
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "774e4ccf857fcfa1b834d96f8e5a068f97714f1c9475ee138cf2a3913e5cd8e9",
+      "size_bytes": 20243
+    },
+    {
+      "path": "backend/data/README.txt",
+      "sha256": "24c16a21cdf4fee27ab8fff14ffbefa797730f43031b03fddfddef38df338337",
+      "size_bytes": 655
+    },
+    {
+      "path": "backend/infrastructure.py",
+      "sha256": "a1d6c018b71dadd2c352aad0d52b952ba4a0c881f6e4cc38444283edd4650c3e",
+      "size_bytes": 18439
+    },
+    {
+      "path": "backend/local_telemetry.py",
+      "sha256": "8693e4486d7548c9fd3369aac5f019374f6e817c31fb222f692a980dd49cab2d",
+      "size_bytes": 16462
+    },
+    {
+      "path": "backend/ml_security.py",
+      "sha256": "f869f882cb128050bed1db7070b8750699f581552e26d167924c54f6a06a77d6",
+      "size_bytes": 12215
+    },
+    {
+      "path": "backend/monitoring.py",
+      "sha256": "11d4cf36f2b1e469a80d8c1338a4b0bfae05d3f802fdcb219bbbdb309a32fe47",
+      "size_bytes": 20515
+    },
+    {
+      "path": "backend/security.py",
+      "sha256": "b155aa8a5dfabc5318c36f4eb7d8f2cd5e53e7925c80f99b7368e04472007ef1",
+      "size_bytes": 12231
+    },
+    {
+      "path": "backend/store.py",
+      "sha256": "18082f3c4f70b1fc574a69356b3ae0ca41d236b39fba5dd976986b312f7c220c",
+      "size_bytes": 19548
+    },
+    {
+      "path": "backups/README.txt",
+      "sha256": "c535710469c19d6babdb02d9eb04350849782f01f19bffcfa239b5c011c825e1",
+      "size_bytes": 295
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "c7e76580590aad8a285d73f29aeb81de2a05a1b090e9f8ab98bd2183e92eab31",
+      "size_bytes": 815
+    },
+    {
+      "path": "docs/dashboard-preview.png",
+      "sha256": "d90952335032f7415ff0de99f79ab532137434f9bcdbcf57c81b70db3a6a3c3e",
+      "size_bytes": 644579
+    },
+    {
+      "path": "docs/enterprise-analytics.png",
+      "sha256": "430688085de07055e82131d8655d8d7ccea5e7084ec9563ee7abef72601eff5a",
+      "size_bytes": 193211
+    },
+    {
+      "path": "docs/enterprise-device-inspector.png",
+      "sha256": "0c21b27c4a55b818dfc53c962a3489c9dbebb79e4f882076bba8a31e6da7892e",
+      "size_bytes": 164400
+    },
+    {
+      "path": "docs/enterprise-devices.png",
+      "sha256": "9d24ce8191724956c569dc77a55ef63690de729426ba53d5f39962818bcf5df3",
+      "size_bytes": 187531
+    },
+    {
+      "path": "docs/enterprise-incidents.png",
+      "sha256": "cd6cd563c0fca399cbe152a1694f3d6c976a4ab60f59edf027b8f85ed07e7737",
+      "size_bytes": 141041
+    },
+    {
+      "path": "docs/enterprise-mobile.png",
+      "sha256": "c5b9a8b4bffcd0939e002feb316d55b660c01a9ed2af1f8c5d5e6f02083406ea",
+      "size_bytes": 156821
+    },
+    {
+      "path": "docs/enterprise-overview.png",
+      "sha256": "cab37bbffdcb0f3524fc5a9b9c9d497c8adec79847eb298cba6ea4042b737bb1",
+      "size_bytes": 228602
+    },
+    {
+      "path": "docs/enterprise-settings.png",
+      "sha256": "e05bd5703fb363a404368b787f9bfebc335aba04a222ac9281fd67fa507128c9",
+      "size_bytes": 154589
+    },
+    {
+      "path": "docs/enterprise-topology.png",
+      "sha256": "c22efff03a412b4274677bf979ada604e6960736fdbe93b306b95862a85fedd0",
+      "size_bytes": 148460
+    },
+    {
+      "path": "docs/live-desktop-preview.png",
+      "sha256": "5f9ec086eb8cceff7770b3f3a57c9168fb6198f05800762fa0f7954adb222f37",
+      "size_bytes": 207573
+    },
+    {
+      "path": "docs/live-mobile-preview.png",
+      "sha256": "08be642447ddfe6ac16639d74a219c6293bc4160b6eec0b54c5e4fbb1d5dc1bb",
+      "size_bytes": 154558
+    },
+    {
+      "path": "docs/mobile-preview.png",
+      "sha256": "451aa9dae5e8974271be640607ba4f6d3bd8ff139a0cfb9915ee8a6ffdd462af",
+      "size_bytes": 368545
+    },
+    {
+      "path": "docs/overview-live-strip.png",
+      "sha256": "2d4c4e38fd521f3e1bf6c47e81c6e67c5df08db1c25affb431eef839afef5a28",
+      "size_bytes": 230914
+    },
+    {
+      "path": "docs/phase4-detection-dark.png",
+      "sha256": "fd9e376b11b16b799811f09d891bc944a8db5c3cdd0f854140c25bf3e9290b16",
+      "size_bytes": 224889
+    },
+    {
+      "path": "docs/phase4-detection-desktop.png",
+      "sha256": "d35d321e6a6d66e286ebef1b94c0232c272365b416975e651a0df156379928e6",
+      "size_bytes": 206905
+    },
+    {
+      "path": "docs/phase4-detection-mobile.png",
+      "sha256": "117427978029f5997314bf88bffc14b9331f714bc59455b0a82030df1c48c026",
+      "size_bytes": 141762
+    },
+    {
+      "path": "docs/phase4-policy-editor.png",
+      "sha256": "03fcb0805aebd18af9b36aeb7687902f61579ab1f6ad997e0749b724b8b4ce20",
+      "size_bytes": 215234
+    },
+    {
+      "path": "docs/phase4-test-alert.png",
+      "sha256": "0c737e51f50b9dcf030a2eb60a1bfe38d5487307fbd3ef9fa0a22eef7d900822",
+      "size_bytes": 216328
+    },
+    {
+      "path": "docs/phase5-empty-infrastructure.png",
+      "sha256": "4afb2b1e358218b1dbdc04a6ab42dc2b79f8df4e18daab2d90d917da15572df0",
+      "size_bytes": 181417
+    },
+    {
+      "path": "docs/phase5-infrastructure-dark.png",
+      "sha256": "a8bb8f47208be0b53be0ef09594d91bdd0f0359c8ee034560a3a269fb921404a",
+      "size_bytes": 205241
+    },
+    {
+      "path": "docs/phase5-infrastructure-desktop.png",
+      "sha256": "3d5e5dbe13ad19409a4d44c3cc14075503fd18e9ef9e56428dea53a6b8c1fd66",
+      "size_bytes": 206018
+    },
+    {
+      "path": "docs/phase5-infrastructure-mobile.png",
+      "sha256": "d771f80ff82ea238858baa886dd7f3e0bfd844419329b7d06bf7270063ca2366",
+      "size_bytes": 133163
+    },
+    {
+      "path": "docs/phase6-first-run-setup.png",
+      "sha256": "17165222d50a41b971aa236d8473996a69a28384c942402871fdd903b9e5be99",
+      "size_bytes": 114180
+    },
+    {
+      "path": "docs/phase6-ml-desktop.png",
+      "sha256": "f04c9d7ca9eaf230ae6a86c43bc0a662319c2a15104b756eb76bf757ed956417",
+      "size_bytes": 158363
+    },
+    {
+      "path": "docs/phase6-ml-evaluation.png",
+      "sha256": "aa69aa2e7cf00c463aabf4d26673417a34b3d2a099539542f4ebb3a969545a16",
+      "size_bytes": 183878
+    },
+    {
+      "path": "docs/phase6-ml-mobile.png",
+      "sha256": "8067551caf9d32169009ee114f7982c720075a001954b518c15d30d53446e408",
+      "size_bytes": 107400
+    },
+    {
+      "path": "docs/phase6-overview.png",
+      "sha256": "20302573f38bf0607c2f8b6e0b3f282ff0d562935740ac1d0799f4c3ad56b91f",
+      "size_bytes": 236377
+    },
+    {
+      "path": "docs/phase6-security-desktop.png",
+      "sha256": "eda58113c4dffe3541b2a36c3068c76e60b27e45e069a003c3831680f08efbaf",
+      "size_bytes": 178800
+    },
+    {
+      "path": "docs/phase7-operations-desktop.png",
+      "sha256": "589974c39c7af7e97770b452dc6082a13555e6d0177af0a5c012b91e8e79c349",
+      "size_bytes": 246219
+    },
+    {
+      "path": "docs/phase7-operations-mobile.png",
+      "sha256": "3f5b20ef2548b5256866426054f70f9b19133d5300b97b02c95c30db4eb99354",
+      "size_bytes": 189760
+    },
+    {
+      "path": "docs/phase7-overview.png",
+      "sha256": "ec8db0a00d90c6c3ebe80a3d48977b3b8d84db946fba642791051fc2bf78c46d",
+      "size_bytes": 244079
+    },
+    {
+      "path": "frontend/assets/app.js",
+      "sha256": "e147f2ce435d7714843d750aaf4cd94b856aeec5a3c00caf8a7763f6bf30b997",
+      "size_bytes": 112492
+    },
+    {
+      "path": "frontend/assets/favicon.svg",
+      "sha256": "09fb076c9b4e4e53234e0b820122e2cb88e436165f5d6ac241114b1a52463617",
+      "size_bytes": 471
+    },
+    {
+      "path": "frontend/assets/infrastructure.css",
+      "sha256": "2f2fa69e242afb0f793c7df880b704a68472a9b03f4bb40016f3b6dcce3d4e40",
+      "size_bytes": 7741
+    },
+    {
+      "path": "frontend/assets/live.css",
+      "sha256": "cc2abb787fd309255acfd26c431c51c4b2fb398291fcbf67fe81168977b5faed",
+      "size_bytes": 9167
+    },
+    {
+      "path": "frontend/assets/monitor.css",
+      "sha256": "7e7a6571cc87891335985458327da1afb3bc52144b80110a784ce13991a83251",
+      "size_bytes": 11723
+    },
+    {
+      "path": "frontend/assets/phase6.css",
+      "sha256": "638d03e6a713f18a2bba535ddbe3dad848feb41cda681f577b64360948e1d3c1",
+      "size_bytes": 13141
+    },
+    {
+      "path": "frontend/assets/phase7.css",
+      "sha256": "c4bc7f6b4a6a9e9272fae52b441d8ec48a09ed5f8ff188dd4c7b357b44fe02b7",
+      "size_bytes": 5173
+    },
+    {
+      "path": "frontend/assets/style.css",
+      "sha256": "952c2a384139f4a8e3905b08467bad3d5e04bac022e3f201769cc2874f008c5e",
+      "size_bytes": 34337
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "83c706ab6ff637eeeeaa18761cce7d2168204c89d016a69d685575d72ecba6d6",
+      "size_bytes": 960
+    },
+    {
+      "path": "ops/__init__.py",
+      "sha256": "17e3223483a5e8cc8051041c7897228533da14ec696a51b677e427d063316a85",
+      "size_bytes": 51
+    },
+    {
+      "path": "ops/backup.py",
+      "sha256": "09ca8243cd892f59f14d1ec6f14bc9c397108469c1bee8cd9b7b4b0b3e4030b6",
+      "size_bytes": 12451
+    },
+    {
+      "path": "ops/diagnostics.py",
+      "sha256": "2f0f750403e101642f6872567b648e61699f167233e090ebe75d88a580fc5e3e",
+      "size_bytes": 3479
+    },
+    {
+      "path": "ops/manage.py",
+      "sha256": "e8807bf32124a048d294e24c4603ce6675bcd353b6bd9a8ba3b7431d710f441a",
+      "size_bytes": 4818
+    },
+    {
+      "path": "ops/runtime.py",
+      "sha256": "fca91436f182052314ed3ff1fbea1d7bbff60017229a743f3921976f7301ace8",
+      "size_bytes": 2340
+    },
+    {
+      "path": "requirements-snmp.txt",
+      "sha256": "377840bd0219abe83b2c52caca079836c69ba8623750705c4aa173018eebc990",
+      "size_bytes": 56
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ddc75b065cca5faee5dd245670a38e713d4270b744106f4047e267a3afa45455",
+      "size_bytes": 117
+    },
+    {
+      "path": "start.py",
+      "sha256": "364ab712f910a5aee268b581bef58f7c70fb095010e470b0993de41421aca717",
+      "size_bytes": 1708
+    },
+    {
+      "path": "tests/test_infrastructure.py",
+      "sha256": "e58152659cf32c98e0a76db924d8bb688128f6e0e9ce6a6d202261a43f4bd3fe",
+      "size_bytes": 5946
+    },
+    {
+      "path": "tests/test_local_telemetry.py",
+      "sha256": "85e284d09a90de7ced7369784356c8be1e80f69c1022ca74658231b16d401b45",
+      "size_bytes": 5131
+    },
+    {
+      "path": "tests/test_ml_security.py",
+      "sha256": "64533a05e3231a77854e6cb6a0e39d15407ee289f1fb8f710b9cf824e44169d5",
+      "size_bytes": 3736
+    },
+    {
+      "path": "tests/test_monitoring.py",
+      "sha256": "e2ce7c965526a85329f9e936de66e16e6dd461e8b148cb5d6e427432564264b9",
+      "size_bytes": 8286
+    },
+    {
+      "path": "tests/test_phase7.py",
+      "sha256": "fa4162051a982683d489973cb3bf3505ea28a20eac184f8488ade2dbaa898209",
+      "size_bytes": 8220
+    },
+    {
+      "path": "tests/test_security.py",
+      "sha256": "afc3ee86125efce0d091262421e1e490148b0aced8834bc6de2914bf8f5723ff",
+      "size_bytes": 7368
+    },
+    {
+      "path": "tests/test_store.py",
+      "sha256": "a0a6b7650c4d92855be738e59e5b22716398ea0cf1c9baf2da520b6853bef59e",
+      "size_bytes": 4135
+    }
+  ]
+}

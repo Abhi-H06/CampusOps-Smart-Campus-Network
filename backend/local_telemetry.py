@@ -20,7 +20,7 @@ from typing import Any
 
 import psutil
 
-DEFAULT_DB = Path(__file__).resolve().parent / 'data' / 'local_telemetry.sqlite3'
+DEFAULT_DB = Path(os.environ.get('CAMPUSOPS_DATA_DIR') or Path(__file__).resolve().parent / 'data') / 'local_telemetry.sqlite3'
 WINDOWS = {'5m': 300, '15m': 900, '1h': 3600, '6h': 21600}
 SAMPLE_INTERVAL_SECONDS = 2.0
 MAX_STORED_SAMPLES = 24000

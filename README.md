@@ -1,111 +1,85 @@
-# CampusOps 6.0 — Smart Campus Network
+# CampusOps 7.0 — Smart Campus Network
 
-**Phase 6 · ML anomaly analytics + authenticated network operations**
+**Final academic release | Windows-first local network operations lab**
 
-A Windows-first local FastAPI and JavaScript network operations dashboard. This ZIP contains the entire project from Phases 1–6, including the existing virtual campus, real PC telemetry, statistical alerts, opt-in private-device monitoring, ML scoring, and an account-controlled operations console. No Node.js or npm required.
+CampusOps combines **three clearly separate data sources**: a *simulated college network*, *real counters from this PC*, and *opt-in monitoring of individual authorized private-IP devices*. Statistical alerts and Isolation Forest ML analyze real PC traffic as **unverified anomalies, not confirmed attacks**.
 
-![Real ML score screen](docs/phase6-ml-desktop.png)
+**Phase 7 adds:** security response headers and input limits, an admin-only Operations & recovery page, encrypted SQLite backups, integrity-checked offline restore, clean migration from Phase 6, Docker/Compose demo configuration, deployment diagnostics, test automation, and delivery documentation.
 
-## Start in VS Code on Windows
+This release preserves the Phase 6 web UI, local measurements, detection engine, device probes, ML training, accounts and role-based access. It remains a **local educational system**, not a security-audited public service.
 
-1. Download and **Extract All** from `SmartCampus-Network-Phase6.zip`.
-2. In VS Code open the extracted **folder containing `START_HERE_WINDOWS.bat`**, then open Terminal → New Terminal (PowerShell).
+## Start on Windows (recommended)
+
+1. **Extract All** from `SmartCampus-Network-Phase7.zip`. Open the extracted folder containing `START_HERE_WINDOWS.bat` in VS Code.
+2. Open a PowerShell terminal (Terminal -> New Terminal).
 3. Run:
 
    ```powershell
    .\START_HERE_WINDOWS.bat
    ```
 
-4. The launcher prefers **Python 3.12**, creates a virtual environment and installs dependencies (including scikit-learn and NumPy) when necessary. Internet access is required for the initial dependency install.
-5. The application selects a free localhost port from **8001–8010**; open the exact URL shown in the terminal. Chrome normally opens automatically.
-6. **First run:** create your own administrator login and a strong password. No default credentials are supplied.
+4. Python 3.12 is recommended. The launcher creates `.venv` and installs required packages on first run. An internet connection is needed for installation.
+5. Open the **localhost URL printed by the launcher** (normally `http://127.0.0.1:8001`; ports 8001–8010 are considered). It may open automatically. **Keep the terminal running.**
+6. First run: create **your own** administrator username, display name and 12+ character password. There is **no preset password**.
+7. Select your Wi-Fi adapter under **Local telemetry**, then open **Operations & recovery** for operational status.
 
-If the launcher is not found because of an extra extraction folder:
+If the launcher is not found in PowerShell, you are probably outside the extracted inner folder:
 
 ```powershell
-$bat = Get-ChildItem -Recurse -File -Filter START_HERE_WINDOWS.bat | Select-Object -First 1
+$bat = Get-ChildItem -Path . -Recurse -File -Filter START_HERE_WINDOWS.bat | Select-Object -First 1
 if ($bat) { Set-Location $bat.DirectoryName; & $bat.FullName }
 ```
 
-If you previously ran an older CampusOps project on port 8001, that is okay; this launcher chooses another free port. Keep the terminal open while using the dashboard.
+## Continue from your existing Phase 6 data (optional)
 
-## New in Phase 6
+This new ZIP intentionally starts with empty databases so it **does not silently overwrite an existing account**. If you want your Phase 6 accounts, configuration, alerts and history, perform a one-time import **before opening Phase 7 for the first time**. Stop the Phase 6 server (`Ctrl+C`) and follow [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md). Imported sessions are invalidated; login with your existing credentials. If you've already created a Phase 7 account, don't run the import over it.
 
-| Module | What it does | Real vs synthetic |
-| --- | --- | --- |
-| **First-run administrator setup** | Unique password, local session, sign-in/out | Real local security records |
-| **Role-based access** | Admin / Analyst / Viewer permissions on backend routes | Real access enforcement |
-| **Security & access** | User accounts, account deactivation, password changes, audit timeline | Real local actions |
-| **ML anomaly analytics** | Train IsolationForest on OS network counter rates; inspect scores and alerts | Real local adapter data; unsupervised |
-| **Synthetic benchmark** | Tests extreme in-memory injected traffic against a held-out set | Synthetic perturbations, NOT real attack accuracy |
-| Existing local telemetry | Adapter statistics, byte/packet rates, persistent history | Real OS counters |
-| Existing detection | Median/MAD rules, link-down/error monitoring, alert lifecycle | Real OS counter measurements |
-| Existing Infrastructure | Approved private IPv4 ICMP checks and optional read-only SNMPv3 | Real opt-in target checks |
-| Existing campus dashboard | Topology, simulation incidents, training data | Synthetic campus |
+## What's included
 
-### ML train/test flow
+| Capability | Data provenance |
+| --- | --- |
+| Network map, inventory, incident simulations | Simulated campus |
+| Wi-Fi/Ethernet upload/download, interface state, graphs, CSV | Real Windows OS counters |
+| Median/MAD alert rules and acknowledgments | Real local counter measurements |
+| Isolation Forest training, anomaly scores, event history | Real local measurements; no labeled attacks |
+| Synthetic ML spike benchmark | Synthetic in-memory perturbations only |
+| Individual ICMP checks and optional SNMPv3 GET | Real, only with target-specific authorization |
+| Admin / Analyst / Viewer access, password change, audit | Local role-enforced FastAPI / SQLite |
+| Operations diagnostics, security headers, offline recovery | Real local operational checks |
 
-- Select the active adapter under **Local telemetry**.
-- Collect at least **40 valid measurements** (2-second collector interval).
-- Open **ML anomaly analytics** → **Train / retrain** (admin only).
-- See score history: **scores below zero** are outliers relative to your local model.
-- The system records an ML event after **three successive outlier samples**, with cooldown and acknowledgment workflow.
-- **Run synthetic evaluation** reports only simulated-spike sensitivity on a chronological holdout. These metrics are **not** proof of detecting actual cyberattacks.
-- The model is **in-memory only**, so retrain after server restart. Local OS counter history and alert records remain in SQLite.
+## Phase 7 commands
 
-### Security permissions
+| Action | In PowerShell / File Explorer |
+| --- | --- |
+| Start dashboard | `.\START_HERE_WINDOWS.bat` |
+| Run full tests | `.\TEST_PROJECT_WINDOWS.bat` |
+| Check databases | `.\DIAGNOSTICS_WINDOWS.bat` |
+| Create encrypted backup | `.\BACKUP_WINDOWS.bat` |
+| Verify a saved backup | `.\.venv\Scripts\python.exe -m ops.manage verify "backups\FILENAME.co7bak"` |
+| Restore (server must be stopped) | `.\RESTORE_WINDOWS.bat "backups\FILENAME.co7bak"` |
+| Optional Docker demo | `docker compose up --build` |
 
-| Ability | Viewer | Analyst | Admin |
-| --- | :---: | :---: | :---: |
-| Read virtual campus and local telemetry | Yes | Yes | Yes |
-| Acknowledge/resolve diagnostic alerts | No | Yes | Yes |
-| Download CSV, view audit timeline, run synthetic ML evaluation | No | Yes | Yes |
-| Add monitoring targets, change rules, trigger simulations | No | No | Yes |
-| Train model, create/deactivate accounts, update settings | No | No | Yes |
+The backup password is typed interactively; never put it in a script, a URL, or command-line arguments. The encrypted `.co7bak` files contain account database records and should not be published. The encryption passphrase **cannot** be recovered if forgotten.
 
-Passwords are salted and hashed with PBKDF2-HMAC-SHA256. Authenticated actions use server-enforced role checks, HttpOnly SameSite=Strict cookies, a CSRF header, and local-only origin/Host restrictions. Authentication state and event history live in a separate SQLite database. **This is local prototype security, not a production Internet-facing service or security-audited identity system.**
+## Operational scope and security
 
-## File layout
+- Windows launcher binds **127.0.0.1 only**; remote access and internet exposure are unsupported.
+- User passwords: salted PBKDF2-HMAC-SHA256. Sessions: HttpOnly SameSite=Strict cookies + CSRF header. API authorization is enforced server-side by role.
+- Phase 7 adds CSP, anti-framing, permissions restrictions, MIME-sniffing protections, 64 KiB declared API request-size guard, and an **exclusive data lock while the app is running**.
+- Backup format: **AES-256-GCM** with scrypt-derived key. It uses SQLite's online backup API and checks every embedded database, with a manifest hash. Restore requires stopping the server, invalidates sessions, and creates a pre-restore encrypted recovery copy when previous data exists.
+- Backups can be created while server runs, though the four SQLite databases are captured one at a time; they are not a globally atomic point-in-time transaction.
+- The app does **not** capture packets, browser history, or passwords, and does not scan the LAN for devices. Real device polling is opt-in only for authorized private IP addresses.
+- The ML model is in-memory; **retrain after each server restart**. Historical samples and diagnostic events persist.
 
-```text
-SmartCampus-Network-Phase6/
-├── START_HERE_WINDOWS.bat         # Recommended Windows startup
-├── TEST_PROJECT_WINDOWS.bat       # Runs automated tests
-├── start.py                       # Browser launcher and port chooser
-├── requirements.txt               # Python dependencies, including ML
-├── backend/
-│   ├── app.py                     # API routing + session/role guards
-│   ├── security.py                # Local accounts, audit and sessions
-│   ├── ml_security.py             # IsolationForest and anomaly events
-│   ├── local_telemetry.py         # Real OS counters
-│   ├── monitoring.py              # Phase 4 threshold alerts
-│   ├── infrastructure.py          # Phase 5 approved private device checks
-│   ├── store.py                   # Separate virtual campus data
-│   └── data/README.txt            # Databases are created here after launch
-├── frontend/
-│   ├── index.html
-│   └── assets/                   # CSS, images and dashboard JS
-├── tests/                         # Automated module/API tests
-├── docs/                          # Screenshots
-├── PHASE6_TESTING.md
-└── PROJECT_OVERVIEW.md
-```
+## Documentation index
 
-## Data and scope
+- [ARCHITECTURE.md](ARCHITECTURE.md) — components, data flow and explicit provenance
+- [DEPLOYMENT.md](DEPLOYMENT.md) — Windows, Python CLI, Docker demonstration and troubleshooting
+- [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md) — encrypted backup, validation, restore, Phase 6 import
+- [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md) — safeguards, threat assumptions, and known limitations
+- [PHASE7_TESTING.md](PHASE7_TESTING.md) — automated checks and manual release acceptance
+- [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md) — academic report outline, objectives, methodology and evaluation boundaries
+- [PRESENTATION_AND_VIVA.md](PRESENTATION_AND_VIVA.md) — demo script and common viva questions
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) — step-by-step final handoff
 
-- **On-device only:** the launcher runs on `127.0.0.1`, not `0.0.0.0`.
-- **No network scanning by default.** Any Phase 5 infrastructure checks require adding an authorized private-IP target.
-- **Real local counters are not packet capture, a speed test, or a security incident classification.**
-- **Campus telemetry is simulated.** It is never presented as a real college network connection.
-- This ZIP **does not import previous version databases**. Your old Phase 5 folder remains unchanged; this Phase 6 folder initializes its own accounts and data history.
-- Protect local SQLite files using your Windows login; they are not encrypted at rest.
-
-## Test and troubleshoot
-
-```powershell
-.\TEST_PROJECT_WINDOWS.bat
-```
-
-For full test cases, see [PHASE6_TESTING.md](PHASE6_TESTING.md). If the browser does not open, copy the exact localhost address from PowerShell. If Python packages fail to install, use Python 3.12 and retry with internet access.
-
-**Phase 7 next:** security hardening and deployment review, reproducibility, data lifecycle, full testing and final project documentation.
+**Do not deploy this sample on a public domain.** The optional Docker setup publishes the service on host **127.0.0.1 only**. On Docker Desktop, psutil observes the **container**, not your Windows host's network adapter. Use the Windows launcher for real host telemetry.

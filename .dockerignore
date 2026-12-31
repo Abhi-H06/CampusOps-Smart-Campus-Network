@@ -1,0 +1,16 @@
+.venv
+__pycache__
+.pytest_cache
+.git
+.vscode
+*.pyc
+*.log
+backups/
+backend/data/*.sqlite3*
+backend/data/.campusops-running.lock
+*.co7bak
+*.zip
+campus6_*
+docker-data/
+docker-backups/
+docs/

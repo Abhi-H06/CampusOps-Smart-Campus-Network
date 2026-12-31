@@ -20,7 +20,7 @@ import sys
 import threading
 import time
 
-DEFAULT_DB = Path(__file__).resolve().parent / 'data' / 'infrastructure.sqlite3'
+DEFAULT_DB = Path(os.environ.get('CAMPUSOPS_DATA_DIR') or Path(__file__).resolve().parent / 'data') / 'infrastructure.sqlite3'
 ALLOWED = tuple(ipaddress.ip_network(v) for v in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8'))
 KINDS = {'router', 'switch', 'access-point', 'server', 'other'}
 METHODS = {'icmp', 'snmpv3'}

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo CAMPUSOPS 6.0 - RUNNING AUTOMATED TESTS
+echo CAMPUSOPS 7.0 - RUNNING AUTOMATED TESTS
 if exist ".venv\Scripts\python.exe" (
   ".venv\Scripts\python.exe" -m unittest discover -s tests -v
 ) else (
