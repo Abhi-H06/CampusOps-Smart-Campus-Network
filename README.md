@@ -1,4 +1,4 @@
-﻿# CampusOps 7.0 â€” Smart Campus Network
+﻿# CampusOps Smart Campus Network
 
 **Final academic release | Windows-first local network operations lab**
 
