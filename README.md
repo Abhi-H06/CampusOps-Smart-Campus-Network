@@ -1,4 +1,4 @@
-# CampusOps 7.0 — Smart Campus Network
+﻿# CampusOps 7.0 â€” Smart Campus Network
 
 **Final academic release | Windows-first local network operations lab**
 
@@ -19,7 +19,7 @@ This release preserves the Phase 6 web UI, local measurements, detection engine,
    ```
 
 4. Python 3.12 is recommended. The launcher creates `.venv` and installs required packages on first run. An internet connection is needed for installation.
-5. Open the **localhost URL printed by the launcher** (normally `http://127.0.0.1:8001`; ports 8001–8010 are considered). It may open automatically. **Keep the terminal running.**
+5. Open the **localhost URL printed by the launcher** (normally `http://127.0.0.1:8001`; ports 8001â€“8010 are considered). It may open automatically. **Keep the terminal running.**
 6. First run: create **your own** administrator username, display name and 12+ character password. There is **no preset password**.
 7. Select your Wi-Fi adapter under **Local telemetry**, then open **Operations & recovery** for operational status.
 
@@ -32,7 +32,7 @@ if ($bat) { Set-Location $bat.DirectoryName; & $bat.FullName }
 
 ## Continue from your existing Phase 6 data (optional)
 
-This new ZIP intentionally starts with empty databases so it **does not silently overwrite an existing account**. If you want your Phase 6 accounts, configuration, alerts and history, perform a one-time import **before opening Phase 7 for the first time**. Stop the Phase 6 server (`Ctrl+C`) and follow [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md). Imported sessions are invalidated; login with your existing credentials. If you've already created a Phase 7 account, don't run the import over it.
+This new ZIP intentionally starts with empty databases so it **does not silently overwrite an existing account**. If you want your Phase 6 accounts, configuration, alerts and history, perform a one-time import **before opening Phase 7 for the first time**. Stop the Phase 6 server (`Ctrl+C`) and follow [BACKUP_AND_RECOVERY.md](docs/BACKUP_AND_RECOVERY.md). Imported sessions are invalidated; login with your existing credentials. If you've already created a Phase 7 account, don't run the import over it.
 
 ## What's included
 
@@ -73,13 +73,14 @@ The backup password is typed interactively; never put it in a script, a URL, or 
 
 ## Documentation index
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — components, data flow and explicit provenance
-- [DEPLOYMENT.md](DEPLOYMENT.md) — Windows, Python CLI, Docker demonstration and troubleshooting
-- [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md) — encrypted backup, validation, restore, Phase 6 import
-- [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md) — safeguards, threat assumptions, and known limitations
-- [PHASE7_TESTING.md](PHASE7_TESTING.md) — automated checks and manual release acceptance
-- [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md) — academic report outline, objectives, methodology and evaluation boundaries
-- [PRESENTATION_AND_VIVA.md](PRESENTATION_AND_VIVA.md) — demo script and common viva questions
-- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) — step-by-step final handoff
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) â€” components, data flow and explicit provenance
+- [DEPLOYMENT.md](docs/DEPLOYMENT.md) â€” Windows, Python CLI, Docker demonstration and troubleshooting
+- [BACKUP_AND_RECOVERY.md](docs/BACKUP_AND_RECOVERY.md) â€” encrypted backup, validation, restore, Phase 6 import
+- [SECURITY_AND_PRIVACY.md](docs/SECURITY_AND_PRIVACY.md) â€” safeguards, threat assumptions, and known limitations
+- [PHASE7_TESTING.md](docs/PHASE7_TESTING.md) â€” automated checks and manual release acceptance
+- [FINAL_PROJECT_REPORT.md](docs/FINAL_PROJECT_REPORT.md) â€” academic report outline, objectives, methodology and evaluation boundaries
+- [PRESENTATION_AND_VIVA.md](docs/PRESENTATION_AND_VIVA.md) â€” demo script and common viva questions
+- [RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) â€” step-by-step final handoff
 
 **Do not deploy this sample on a public domain.** The optional Docker setup publishes the service on host **127.0.0.1 only**. On Docker Desktop, psutil observes the **container**, not your Windows host's network adapter. Use the Windows launcher for real host telemetry.
+
