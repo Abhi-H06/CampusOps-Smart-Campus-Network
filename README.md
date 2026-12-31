@@ -1,6 +1,6 @@
 ﻿# CampusOps Smart Campus Network
 
-**Final academic release | Windows-first local network operations lab**
+ Windows-first local network operations lab**
 
 CampusOps combines **three clearly separate data sources**: a *simulated college network*, *real counters from this PC*, and *opt-in monitoring of individual authorized private-IP devices*. Statistical alerts and Isolation Forest ML analyze real PC traffic as **unverified anomalies, not confirmed attacks**.
 
