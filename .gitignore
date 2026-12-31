@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+backend/data/
+.pytest_cache/
+.DS_Store
+.vscode/
+# Phase 5 secret hygiene
+.env
+.env.*
+*.log

@@ -1,0 +1,3 @@
+-r requirements.txt
+pysnmp>=7.1,<8
+cryptography>=42,<49
